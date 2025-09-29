@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/layout/Navbar";
+import Sidebar from "@/components/layout/sidebar/Sidebar";
+import { SidebarProvider } from "@/context/SidebarProvider";
+import Footer from "@/components/layout/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,12 +26,26 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const NavLinks = [
+    { href: "#", label: "Home" },
+    { href: "#about", label: "About" },
+    { href: "#contact", label: "Contact" },
+  ];
   return (
-    <html lang="en">
+    <html lang="en" className="light">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <SidebarProvider>
+          <Navbar navLinks={NavLinks} />
+          <div className="container mx-auto">
+            <div className="flex">
+              <Sidebar />
+              <>{children}</>
+            </div>
+          </div>
+          <Footer />
+        </SidebarProvider>
       </body>
     </html>
   );
